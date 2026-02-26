@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiranex Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <img src="logo.png" alt="Thiranex Logo" class="logo">
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">
+                    <img src="NAV.png" alt="Nav Icon" class="nav-icon">
+                    <span>Home</span>
+                </a>
+                <a href="admin.html" class="nav-item active">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container admin-container">
+        <!-- Auth View -->
+        <div id="authView" class="glass-card auth-card">
+            <h2>Admin Login</h2>
+            <p>Enter your credentials to view registrations. Leave email blank if you are Super Admin.</p>
+            <div class="input-group">
+                <input type="text" id="adminEmail" placeholder="Enter admin email (optional for Super Admin)"
+                    autocomplete="username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password">
+            </div>
+            <button id="loginBtn" class="submit-btn" style="height: 50px;">
+                <span>Login</span>
+            </button>
+            <div id="authError" class="status-message error hidden">Incorrect Password</div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="glass-card dashboard-card hidden">
+            <div class="dashboard-header" style="align-items: flex-start;">
+                <div style="flex: 1;">
+                    <h2 id="dashboardTitle">Registrations Dashboard</h2>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button id="refreshBtn" class="secondary-btn">Refresh Data</button>
+                        <button id="logoutBtn" class="logout-btn">Logout Dashboard</button>
+                    </div>
+                </div>
+                <div class="stats-box">
+                    <span class="stats-label">Total Registrations</span>
+                    <span class="stats-value" id="totalCount">0</span>
+                </div>
+            </div>
+
+            <div id="superAdminTabs" class="hidden"
+                style="margin-bottom: 2rem; display: flex; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                <button id="viewRegistrationsBtn" class="submit-btn"
+                    style="width: auto; padding: 0.6rem 1.5rem;">Registrations Data</button>
+                <button id="viewPaymentRequestsBtn" class="secondary-btn"
+                    style="width: auto; padding: 0.6rem 1.5rem;">Payment Requests</button>
+                <button id="viewSettingsBtn" class="secondary-btn" style="width: auto; padding: 0.6rem 1.5rem;">Manage
+                    Settings</button>
+            </div>
+
+            <!-- Super Admin Settings Panel -->
+            <div id="superAdminSettings" class="hidden" style="margin-bottom: 2rem; max-width: 100%; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Super Admin Settings</h3>
+                <div class="input-group">
+                    <label for="adminDomains">Available Domains (Comma separated)</label>
+                    <textarea id="adminDomains" rows="2"
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); font-family: inherit; color: var(--text-main); font-size: 1rem;"
+                        placeholder="Web Development, Data Science, etc."></textarea>
+                </div>
+
+                <button id="saveSettingsBtn" class="submit-btn" style="width: auto; padding: 0.8rem 2rem;">
+                    <span>Save Settings</span>
+                    <div class="loader hidden" style="border-width: 2px; width: 16px; height: 16px;"></div>
+                </button>
+                <div id="settingsMsg" class="status-message hidden" style="margin-top: 1rem; padding: 0.8rem;"></div>
+
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 2rem 0;">
+
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Manage Admin Accounts</h3>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <input type="email" id="newAdminEmail" placeholder="Admin Email"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px;">
+                    </div>
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <input type="password" id="newAdminPassword" placeholder="Admin Password"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px;">
+                    </div>
+                    <button id="addAdminBtn" class="submit-btn" style="width: auto; padding: 0.8rem 1.5rem;">
+                        <span>Add / Update Admin</span>
+                        <div class="loader hidden" style="border-width: 2px; width: 16px; height: 16px;"></div>
+                    </button>
+                </div>
+                <div id="adminAccountsList"
+                    style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <!-- Admins will be loaded here -->
+                </div>
+            </div>
+
+            <div id="referralSection" class="hidden"
+                style="margin-bottom: 1.5rem; padding: 1.5rem; background: rgba(37, 99, 235, 0.05); border: 1px dashed var(--primary); border-radius: 12px;">
+                <h3 style="margin-bottom: 0.5rem; color: var(--primary);">Your Unique Referral Link</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Share this link with
+                    students. They will automatically be tagged to your account when they register.</p>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <input type="text" id="referralLinkInput" readonly
+                        style="flex: 1; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.9); font-weight: 600; color: var(--text-main);">
+                    <button id="copyRefBtn" class="submit-btn" style="width: auto; padding: 0.8rem 1.5rem;">Copy
+                        Link</button>
+                </div>
+                <!-- Wallet Display -->
+                <div id="walletDisplay"
+                    style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed rgba(37, 99, 235, 0.3); display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <div
+                        style="flex: 1; background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center;">
+                        <span
+                            style="display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Available
+                            Commission</span>
+                        <span id="walletAvailable"
+                            style="display: block; font-size: 2.2rem; font-weight: 800; color: var(--success);">₹0.00</span>
+                    </div>
+                    <div
+                        style="flex: 1; background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center;">
+                        <span
+                            style="display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Total
+                            Earned</span>
+                        <span id="walletEarned"
+                            style="display: block; font-size: 2.2rem; font-weight: 800; color: var(--primary);">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- UPI Details section for Admin -->
+                <div id="upiDisplay"
+                    style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed rgba(37, 99, 235, 0.3);">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--primary);">Payment Details</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Enter your UPI ID to
+                        receive payouts directly to your bank account.</p>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="text" id="adminUpiInput" placeholder="example@upi"
+                            style="flex: 1; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.9); font-weight: 600; color: var(--text-main);">
+                        <button id="saveUpiBtn" class="submit-btn" style="width: auto; padding: 0.8rem 1.5rem;">Save
+                            UPI</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="registrationsSection">
+                <div class="table-container">
+                    <table id="registrationsTable">
+                        <thead>
+                            <tr>
+                                <th>Joined On</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Domain</th>
+                                <th>Referrer</th>
+                                <th>Intern ID</th>
+                                <th>Fee (₹) / Com.</th>
+                                <th>Status / Payout</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="paymentRequestsSection" class="hidden">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Payment Requests</h3>
+                <div class="table-container">
+                    <table id="paymentRequestsTable">
+                        <thead>
+                            <tr>
+                                <th>Joined On</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Domain</th>
+                                <th>Referrer / UPI</th>
+                                <th>Intern ID</th>
+                                <th>Fee (₹) / Com.</th>
+                                <th>Status / Payout</th>
+                                <th>Payment QR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentTableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

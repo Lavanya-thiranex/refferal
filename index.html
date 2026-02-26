@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiranex Internship Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <img src="logo.png" alt="Thiranex Logo" class="logo">
+            <div class="nav-links">
+                <a href="index.html" class="nav-item active">
+                    <img src="NAV.png" alt="Nav Icon" class="nav-icon">
+                    <span>Home</span>
+                </a>
+                <a href="admin.html" class="nav-item">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="glass-card">
+            <div class="form-header">
+                <h1>Join Thiranex</h1>
+                <p>Register for our prestigious internship program</p>
+            </div>
+
+            <form id="registrationForm" class="registration-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 8900">
+                </div>
+
+                <div class="input-group">
+                    <label for="domain">Internship Domain</label>
+                    <select id="domain" name="domain" required>
+                        <option value="" disabled selected>Loading domains...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="referrer">Referral Code (Optional)</label>
+                    <input type="text" id="referrer" name="referrer" placeholder="Enter referral code if you have one">
+                </div>
+
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Submit Application</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
